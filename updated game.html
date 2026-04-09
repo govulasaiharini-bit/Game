@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Escape Room: The Locked Lab</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #1f1c2c, #928dab);
+    color: #f5f5f5;
+    text-align: center;
+    margin: 0;
+}
+
+/* Title */
+h1 {
+    padding: 20px;
+    text-shadow: 0 0 10px red;
+}
+
+/* Story Box */
+#storyBox {
+    width: 60%;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255,0,0,0.3);
+    font-size: 18px;
+}
+
+/* Buttons */
+.container {
+    margin-top: 30px;
+}
+
+button {
+    padding: 14px 22px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    box-shadow: 0 0 10px rgba(255,75,43,0.6);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255,75,43,1);
+}
+
+/* Glow animation */
+@keyframes flicker {
+    0% {opacity: 1;}
+    50% {opacity: 0.8;}
+    100% {opacity: 1;}
+}
+
+h1 {
+    animation: flicker 2s infinite;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🔐 Escape Room: The Locked Lab</h1>
+
+<div id="storyBox">
+<p id="story">
+You wake up inside a dimly lit laboratory...  
+A red alarm flickers. The door is locked.  
+A voice whispers: "Escape… if you can."  
+</p>
+</div>
+
+<div class="container">
+<button onclick="searchTable()">🔍 Search Table</button>
+<button onclick="openLocker()">🗄 Open Locker</button>
+<button onclick="useComputer()">💻 Use Computer</button>
+<button onclick="openDoor()">🚪 Open Exit Door</button>
+</div>
+
+<script>
+let key = false;
+let passwordClue = false;
+let computerUnlocked = false;
+
+function updateStory(text) {
+    document.getElementById("story").innerText = text;
+}
+
+function searchTable() {
+    if (!passwordClue) {
+        alert("You found a note: 'The password is the sum of 45 + 55'");
+        passwordClue = true;
+        updateStory("A dusty note reveals a password clue...");
+    } else {
+        alert("Nothing else here.");
+    }
+}
+
+function openLocker() {
+    if (!key) {
+        let answer = prompt("Solve: 12 × 2 = ?");
+        if (answer == "24") {
+            alert("Locker opened! You got a key 🔑");
+            key = true;
+            updateStory("You found a key... It might open the exit.");
+        } else {
+            alert("Wrong answer...");
+        }
+    } else {
+        alert("Locker is empty.");
+    }
+}
+
+function useComputer() {
+    if (!passwordClue) {
+        alert("You need a password first!");
+        return;
+    }
+
+    let pass = prompt("Enter password:");
+    if (pass == "100") {
+        alert("Computer unlocked! Door system activated.");
+        computerUnlocked = true;
+        updateStory("The system is online... The exit might work now.");
+    } else {
+        alert("Access denied.");
+    }
+}
+
+function openDoor() {
+    if (key && computerUnlocked) {
+        updateStory("🚪 The door creaks open... You escaped!");
+        alert("🎉 YOU ESCAPED!");
+    } else {
+        alert("The door won't open...");
+    }
+}
+</script>
+
+</body>
+</html>
